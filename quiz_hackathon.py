@@ -5,8 +5,7 @@ from collections import namedtuple
 import discord
 from discord.ext import commands
 
-TOKEN = ("MTQ4NzE3NzU5MTYyNTQ4MjM3Mg."
-         "G6dXyE.7zcBCSyRYwpT7u8FdY66OKEutaWl0mbpFR67ys")
+TOKEN = ("")
 LETRAS = "abcd"
 NOTA_MINIMA = 0.7
 TEMPO_LIMITE = 60
