@@ -1,4 +1,4 @@
-# 🌍Quiz do Clima
+# Quiz do Clima
 
 **Autor:** Marco Antonio    
 
