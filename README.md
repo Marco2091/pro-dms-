@@ -1,10 +1,10 @@
-# 🌍 Quiz do Clima
+# 🌍Quiz do Clima
 
-**Autor:** Marco Antonio Alves Góes ([@Marco2091](https://github.com/Marco2091))
+**Autor:** Marco Antonio    
 
-Um quiz sobre mudanças climáticas, feito em Python, que roda no terminal e também como bot de Discord. Projeto desenvolvido para o hackathon, com o tema clima.
+  quiz sobre mudanças climáticas, feito em Python, que roda no terminal e também como bot de Discord. Projeto desenvolvido para o hackathon, com o tema clima.
 
-## 📌 Descrição do projeto
+##  Descrição do projeto
 
 O objetivo do projeto é ensinar, de forma rápida e divertida, conceitos básicos sobre o clima: efeito estufa, pegada de carbono, energia e o que cada pessoa pode fazer no dia a dia.
 
@@ -15,7 +15,7 @@ Possíveis aplicações:
 - Revisão de conteúdo antes de provas e apresentações.
 - Complemento da calculadora de pegada de carbono do projeto, que mostra o impacto de cada hábito.
 
-## ⚙️ Funções e recursos
+##  Funções e recursos
 
 - **15 perguntas** de múltipla escolha, divididas em 5 categorias:
   - Efeito estufa
@@ -30,7 +30,7 @@ Possíveis aplicações:
   - Tempo limite de 60 segundos por pergunta.
 - **Placar por categoria** no final, com a lista do que vale revisar (categorias com menos de 70% de acerto).
 
-## 🎬 Demonstrando como funciona
+##  Demonstrando como funciona
 
 Exemplo no terminal:
 
@@ -56,7 +56,7 @@ Vale revisar: Energia
 
 > Dica: grave um GIF ou tire prints do quiz no Discord e adicione aqui.
 
-## 🚀 Instalação e uso
+##  Instalação e uso
 
 **Requisitos:** Python 3.8 ou mais novo.
 
@@ -75,9 +75,9 @@ Vale revisar: Energia
 
 ### Usando no Discord
 
-1. No [Portal de Desenvolvedores do Discord](https://discord.com/developers/applications), crie uma aplicação e, na aba **Bot**, copie o token.
+1. No [Portal de Desenvolvedores do Discord], crie uma aplicação e, na aba **Bot**, copie o token.
 2. Ainda na aba **Bot**, ligue a opção **Message Content Intent**.
-3. Em **OAuth2 → URL Generator**, marque `bot` e as permissões de enviar e ler mensagens. Abra o link gerado para convidar o bot ao seu servidor.
+3. Em **OAuth2  URL Generator**, marque `bot` e as permissões de enviar e ler mensagens. Abra o link gerado para convidar o bot ao seu servidor.
 4. No arquivo `quiz_hackathon.py`, coloque o seu token na constante `TOKEN`.
 5. Rode:
 
@@ -87,9 +87,9 @@ Vale revisar: Energia
 
 6. No servidor, digite `.quiz`.
 
-> ⚠️ **Nunca publique o seu token.** Quem tiver o token controla o bot. O código vem com `SEU_TOKEN_AQUI`; coloque o seu token só na sua cópia local e não envie essa versão para o GitHub.
+>  **Nunca publique o seu token.** Quem tiver o token controla o bot. O código vem com `SEU_TOKEN_AQUI`; coloque o seu token só na sua cópia local e não envie essa versão para o GitHub.
 
-## 💬 Feedback
+##  Feedback
 
 Sugestões, erros e ideias são bem-vindos:
 
@@ -97,6 +97,6 @@ Sugestões, erros e ideias são bem-vindos:
 - Quer contribuir? Faça um **fork**, crie sua melhoria e abra um **pull request**.
 - Para acrescentar perguntas, edite a lista `PERGUNTAS` em `quiz_hackathon.py`. A primeira alternativa de cada pergunta é a correta, e o programa embaralha na hora de mostrar.
 
-## ✅ Conclusão
+##  Conclusão
 
 Entender o clima é o primeiro passo para agir por ele. O Quiz do Clima transforma conteúdo que pode parecer difícil em um jogo curto, que funciona onde as pessoas já estão: no terminal e no Discord. Ele pode ser usado em aulas, comunidades e eventos, e é fácil de ampliar com novas perguntas e novos temas.
