@@ -164,25 +164,77 @@ async def on_ready():
     print(f"Logado como {bot.user}")
 
 
-@bot.command(name="quiz")
-async def quiz(ctx, quantidade: int = 5):
-    perguntas = random.sample(
-        PERGUNTAS, max(1, min(quantidade, len(PERGUNTAS))))
-    resultados = []
-    for numero, pergunta in enumerate(perguntas, start=1):
+sessoes = {}  # andamento do quiz de cada pessoa, para parar e retomar
+
+
+async def fazer_quiz(ctx, sessao):
+    perguntas = sessao["perguntas"]
+    sessao["pausado"] = False
+    while sessao["proximo"] <= len(perguntas) and not sessao["parando"]:
+        numero = sessao["proximo"]
+        pergunta = perguntas[numero - 1]
         opcoes, certa = embaralhar(pergunta.opcoes)
         view = PerguntaView(ctx.author)
-        await ctx.send(texto_da_pergunta(numero, len(perguntas),
-                                         pergunta, opcoes), view=view)
+        sessao["view"] = view
+        sessao["mensagem"] = await ctx.send(
+            texto_da_pergunta(numero, len(perguntas), pergunta, opcoes),
+            view=view)
         await view.wait()
+        if sessao["parando"]:
+            await sessao["mensagem"].edit(view=None)
+            break
         if view.escolha is None:
             await ctx.send("Tempo esgotado, quiz encerrado.")
+            sessoes.pop(ctx.author.id, None)
             return
         acertou = view.escolha == certa
-        resultados.append((pergunta.categoria, acertou))
+        sessao["resultados"].append((pergunta.categoria, acertou))
         await ctx.send("Correto!" if acertou else
                        f"Errou. Resposta certa: {LETRAS[certa].upper()}")
-    await ctx.send(montar_resultado(resultados))
+        sessao["proximo"] += 1
+
+    if sessao["parando"]:
+        sessao["parando"], sessao["pausado"] = False, True
+        await ctx.send("Quiz pausado. Use .retomar para continuar.")
+        return
+    await ctx.send(montar_resultado(sessao["resultados"]))
+    sessoes.pop(ctx.author.id, None)
+
+
+@bot.command(name="quiz")
+async def quiz(ctx, quantidade: int = 5):
+    atual = sessoes.get(ctx.author.id)
+    if atual and not atual["pausado"]:
+        await ctx.send("Você já tem um quiz em andamento. Use .parar.")
+        return
+    sessao = {
+        "perguntas": random.sample(
+            PERGUNTAS, max(1, min(quantidade, len(PERGUNTAS)))),
+        "proximo": 1, "resultados": [], "pausado": False, "parando": False,
+        "view": None, "mensagem": None,
+    }
+    sessoes[ctx.author.id] = sessao
+    await fazer_quiz(ctx, sessao)
+
+
+@bot.command(name="parar")
+async def parar(ctx):
+    sessao = sessoes.get(ctx.author.id)
+    if not sessao or sessao["pausado"] or sessao["parando"]:
+        await ctx.send("Você não tem um quiz em andamento.")
+        return
+    sessao["parando"] = True
+    sessao["view"].stop()
+
+
+@bot.command(name="retomar")
+async def retomar(ctx):
+    sessao = sessoes.get(ctx.author.id)
+    if not sessao or not sessao["pausado"]:
+        await ctx.send("Você não tem um quiz pausado. Use .quiz.")
+        return
+    await ctx.send("Retomando de onde parou!")
+    await fazer_quiz(ctx, sessao)
 
 
 @quiz.error
